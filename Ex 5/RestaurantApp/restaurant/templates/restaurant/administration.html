@@ -1,0 +1,99 @@
+
+{% extends 'restaurant/base.html' %}
+{% load static %}
+
+{% block title %}Administration | The Olive Table{% endblock %}
+
+{% block content %}
+
+<style>
+    .staff-container {
+        padding: 20px 8% 80px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .staff-card {
+        background: white;
+        text-align: center;
+        overflow: hidden;
+        border-radius: 5px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .staff-card img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+    }
+
+    .staff-details {
+        padding: 22px;
+    }
+
+    .staff-details h3 {
+        font-size: 21px;
+    }
+
+    .designation {
+        color: #8A774F;
+        font-weight: bold;
+        margin: 5px 0 12px;
+    }
+
+    .staff-details p:last-child {
+        color: #756C60;
+        font-size: 14px;
+    }
+
+    @media (max-width: 850px) {
+        .staff-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .staff-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="page-heading">
+    <p class="section-tag">MEET OUR TEAM</p>
+    <h1>Our Administration</h1>
+    <p>The people behind our restaurant's success.</p>
+</section>
+
+<section class="staff-container">
+
+    {% for person in staff %}
+
+    <div class="staff-card">
+
+        <img src="{{ person.photo }}" alt="{{ person.name }}">
+
+        <div class="staff-details">
+
+            <h3>{{ person.name }}</h3>
+
+            <p class="designation">
+                {{ person.designation }}
+            </p>
+
+            <p>{{ person.description }}</p>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <p>No staff information available.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Contact Us | The Olive Table{% endblock %}
+
+{% block content %}
+
+<style>
+    .contact-container {
+        max-width: 1100px;
+        margin: 20px auto 80px;
+        padding: 0 25px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .contact-card {
+        background: white;
+        padding: 35px;
+        border-left: 4px solid #B99A62;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .contact-card h3 {
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .contact-card p {
+        color: #756C60;
+    }
+
+    @media (max-width: 600px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="page-heading">
+
+    <p class="section-tag">GET IN TOUCH</p>
+
+    <h1>Contact Us</h1>
+
+    <p>We would love to hear from you.</p>
+
+</section>
+
+<section class="contact-container">
+
+    <div class="contact-card">
+        <h3>Visit Us</h3>
+        <p>123 Food Street, Chennai, Tamil Nadu, India</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>Call Us</h3>
+        <p>+91 98765 43210</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>Email Us</h3>
+        <p>info@olivetable.example</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>Opening Hours</h3>
+        <p>Monday – Sunday</p>
+        <p>11:00 AM – 10:30 PM</p>
+    </div>
+
+</section>
+
+{% endblock %}

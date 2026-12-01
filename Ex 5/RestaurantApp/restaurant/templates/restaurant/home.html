@@ -1,0 +1,171 @@
+
+{% extends 'restaurant/base.html' %}
+{% load static %}
+
+{% block title %}Home | The Olive Table{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        min-height: 540px;
+        background:
+            linear-gradient(rgba(0,0,0,0.42), rgba(0,0,0,0.42)),
+            url("{% static 'restaurant/images/banner.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        padding: 70px 10%;
+        color: white;
+    }
+
+    .hero-content {
+        max-width: 600px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+        line-height: 1.15;
+        margin-bottom: 20px;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+        margin-bottom: 25px;
+    }
+
+    .subtitle {
+        color: #E4C995;
+        letter-spacing: 3px;
+        margin-bottom: 15px;
+    }
+
+    .intro {
+        padding: 70px 10%;
+        text-align: center;
+    }
+
+    .intro h2,
+    .home-cta h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+
+    .intro-description {
+        max-width: 700px;
+        margin: auto;
+        color: #756C60;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        padding: 0 10% 70px;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 35px 25px;
+        text-align: center;
+        border-bottom: 3px solid #B99A62;
+    }
+
+    .feature-card h3 {
+        margin-bottom: 12px;
+    }
+
+    .feature-card p {
+        color: #756C60;
+    }
+
+    .home-cta {
+        background-color: #EAE3D5;
+        padding: 65px 10%;
+        text-align: center;
+    }
+
+    .home-cta p {
+        margin-bottom: 22px;
+    }
+
+    @media (max-width: 850px) {
+        .features {
+            grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hero {
+            min-height: 420px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+        }
+    }
+</style>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="subtitle">FRESH FOOD • GREAT TASTE</p>
+
+        <h1>Good Food, Good Mood.</h1>
+
+        <p>
+            Experience delicious food prepared with fresh ingredients
+            and served with love.
+        </p>
+
+        <a href="{% url 'menu' %}" class="btn">
+            Explore Our Menu
+        </a>
+    </div>
+</section>
+
+<section class="intro">
+    <p class="section-tag">WELCOME TO THE OLIVE TABLE</p>
+
+    <h2>A Place For Great Food</h2>
+
+    <p class="intro-description">
+        We believe that good food brings people together.
+        Our restaurant offers a welcoming atmosphere,
+        quality ingredients and memorable dining experiences.
+    </p>
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <h3>Fresh Ingredients</h3>
+        <p>We use carefully selected ingredients in every dish.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Expert Chefs</h3>
+        <p>Our chefs prepare every meal with care and passion.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Great Experience</h3>
+        <p>Enjoy delicious food in a comfortable atmosphere.</p>
+    </div>
+
+</section>
+
+<section class="home-cta">
+    <h2>Discover Our Specialities</h2>
+    <p>Explore our delicious collection of dishes.</p>
+
+    <a href="{% url 'menu' %}" class="btn">
+        View Menu
+    </a>
+</section>
+
+{% endblock %}

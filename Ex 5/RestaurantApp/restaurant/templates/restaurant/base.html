@@ -1,0 +1,174 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}The Olive Table{% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background-color: #F7F3EA;
+            color: #352E25;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background-color: #596447;
+            color: white;
+            min-height: 75px;
+            padding: 15px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #E4C995;
+        }
+
+        /* COMMON ELEMENTS */
+
+        .btn {
+            display: inline-block;
+            background-color: #596447;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #352E25;
+        }
+
+        .section-tag {
+            color: #B99A62;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .page-heading {
+            text-align: center;
+            padding: 65px 20px 40px;
+        }
+
+        .page-heading h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p:last-child {
+            color: #756C60;
+        }
+
+        .empty-message {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 30px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #352E25;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        footer p + p {
+            margin-top: 5px;
+            color: #D6C8AE;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">
+                The Olive Table
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'menu' %}">Menu</a></li>
+                <li><a href="{% url 'administration' %}">Administration</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 The Olive Table. All Rights Reserved.</p>
+        <p>Designed and Developed by Santhosh A</p>
+    </footer>
+
+</body>
+</html>
